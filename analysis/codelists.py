@@ -98,6 +98,16 @@ asthma_codelist = codelist_from_csv(
     column="code"
 )
 
+asthma_resolved_codelist = codelist_from_csv(
+    "codelists/nhsd-primary-care-domain-refsets-astres_cod.csv",
+    column="code"
+)
+
+asthma_treatment_codelist = codelist_from_csv(
+    "codelists/nhs-drug-refsets-asttrt_cod.csv",
+    column="code"
+)
+
 dementia_codelist = codelist_from_csv(
     "codelists/nhsd-primary-care-domain-refsets-dem_cod.csv",
     column="code"
@@ -143,6 +153,11 @@ epilepsy_resolved_codelist = codelist_from_csv(
     column="code"
 )   
 
+epilepsy_treatment_codelist = codelist_from_csv(
+    "codelists/nhs-drug-refsets-epildrug_cod.csv",
+    column="code"
+)
+
 learning_disability_codelist = codelist_from_csv(
     "codelists/nhsd-primary-care-domain-refsets-ld_cod.csv",
     column="code"
@@ -169,7 +184,7 @@ dxa2_scan_codelist = codelist_from_csv(
 )
 
 fragility_fracture_codelist = codelist_from_csv(
-    "codelists/nhsd-primary-care-domain-refsets-fragfr_cod.csv",
+    "codelists/nhsd-primary-care-domain-refsets-ff_cod.csv",
     column="code"
 )
 
@@ -181,7 +196,37 @@ osteoporosis_codelist = codelist_from_csv(
 mental_health_codelist = codelist_from_csv(
     "codelists/nhsd-primary-care-domain-refsets-mh_cod.csv",
     column="code"
-)       
+) 
+
+copd_diagnosis_codelist = codelist_from_csv(
+    "codelists/nhsd-primary-care-domain-refsets-copddiag_cod.csv",
+    column="code"
+)
+
+copd_resolved_codelist = codelist_from_csv(
+    "codelists/nhsd-primary-care-domain-refsets-copdres_cod.csv",
+    column="code"
+)
+
+copd_administrative_codelist = codelist_from_csv(
+    "codelists/nhsd-primary-care-domain-refsets-copdproc_cod.csv",
+    column="code"
+)
+
+fev1fvc_codelist = codelist_from_csv(
+    "codelists/nhsd-primary-care-domain-refsets-fev1fvc_cod.csv",
+    column="code"
+)
+
+fev1fvc_below_70_codelist = codelist_from_csv(
+    "codelists/nhsd-primary-care-domain-refsets-fev1fvcl70_cod.csv",
+    column="code"
+)   
+
+pad_codelist = codelist_from_csv(
+    "codelists/nhsd-primary-care-domain-refsets-pad_cod.csv",
+    column="code"
+)
 
 # Migration codelists
 

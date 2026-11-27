@@ -1,5 +1,65 @@
 {
   "files": {
+    "nhsd-primary-care-domain-refsets-copdproc_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/copdproc_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/copdproc_cod/20260630/",
+      "downloaded_at": "2026-11-25 14:52:57.794700+00:00Z",
+      "sha": "8cc322ea66c63ba1693ae0f7a576b664c6dabe95"
+    },
+    "nhsd-primary-care-domain-refsets-pad_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/pad_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/pad_cod/20260630/",
+      "downloaded_at": "2026-11-25 13:44:26.333486+00:00Z",
+      "sha": "f3a33d8792fcd458f728b4dbaed103e5cead9a0c"
+    },
+    "nhs-drug-refsets-epildrug_cod.csv": {
+      "id": "nhs-drug-refsets/epildrug_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhs-drug-refsets/epildrug_cod/20260630/",
+      "downloaded_at": "2026-11-25 13:39:35.365872+00:00Z",
+      "sha": "22d7e5b703bd9555e7666753191b19cf3b505635"
+    },
+    "nhs-drug-refsets-asttrt_cod.csv": {
+      "id": "nhs-drug-refsets/asttrt_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhs-drug-refsets/asttrt_cod/20260630/",
+      "downloaded_at": "2026-11-25 13:07:16.924111+00:00Z",
+      "sha": "efa379a788ffb76c282b211460a65ff772b28ac5"
+    },
+    "opensafely-asthma-related-drug-treatment-codes.csv": {
+      "id": "opensafely/asthma-related-drug-treatment-codes/6929834e",
+      "url": "https://www.opencodelists.org/codelist/opensafely/asthma-related-drug-treatment-codes/6929834e/",
+      "downloaded_at": "2026-11-25 13:05:37.990320+00:00Z",
+      "sha": "a8b4337902d0e21fb5593f3e50662d8c77ae6dce"
+    },
+    "nhsd-primary-care-domain-refsets-astres_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/astres_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/astres_cod/20260630/",
+      "downloaded_at": "2026-11-25 12:11:31.070431+00:00Z",
+      "sha": "98e2d004cc77c059f3383e22b6d909c561439040"
+    },
+    "nhsd-primary-care-domain-refsets-copdres_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/copdres_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/copdres_cod/20260630/",
+      "downloaded_at": "2026-11-23 20:19:47.793193+00:00Z",
+      "sha": "58b2a092a7379250596e0a46897d1ae8e95277ca"
+    },
+    "nhsd-primary-care-domain-refsets-fev1fvcl70_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/fev1fvcl70_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/fev1fvcl70_cod/20260630/",
+      "downloaded_at": "2026-11-23 19:13:51.410241+00:00Z",
+      "sha": "329037d0cec802df5235461f3a246bdbed959a91"
+    },
+    "nhsd-primary-care-domain-refsets-fev1fvc_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/fev1fvc_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/fev1fvc_cod/20260630/",
+      "downloaded_at": "2026-11-23 16:06:38.711910+00:00Z",
+      "sha": "ee745d9e93d48853c2dfcd880dbb28c4d216630d"
+    },
+    "nhsd-primary-care-domain-refsets-copddiag_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/copddiag_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/copddiag_cod/20260630/",
+      "downloaded_at": "2026-11-23 15:55:12.002570+00:00Z",
+      "sha": "ba32f930acec15817bec3aacf682922bab267cd9"
+    },
     "nhsd-primary-care-domain-refsets-mh_cod.csv": {
       "id": "nhsd-primary-care-domain-refsets/mh_cod/20260630",
       "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/mh_cod/20260630/",

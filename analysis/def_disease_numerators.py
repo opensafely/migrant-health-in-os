@@ -2,7 +2,7 @@
 # A script to define the numerators for the QOF disease registers
 
 from ehrql import INTERVAL
-from ehrql.tables.tpp import clinical_events, patients
+from ehrql.tables.tpp import clinical_events, patients, medications
 
 from analysis import codelists
 
@@ -12,9 +12,6 @@ def resolve_codelists(name):
         return None
 
     return getattr(codelists, name)
-
-
-
 
 def build_disease_numerator(
     codelist,
@@ -345,6 +342,269 @@ def build_osteoporosis_reg2_numerator(config):
         & fragility_fracture.exists_for_patient()
     )
 
+
+
+from ehrql import case, when, minimum_of, days, months, years
+from ehrql.tables.core import practice_registrations
+
+
+def build_copd_numerator(config):
+
+    events = clinical_events.where(
+        clinical_events.date <= INTERVAL.end_date
+    )
+
+    copd_diagnosis_codes = resolve_codelists(
+        config["codelist"]
+    )
+
+    copd_administrative_codes = resolve_codelists(
+        config["administrative_codelist"]
+    )
+
+    copd_resolved_codes = resolve_codelists(
+        config["resolved_codelist"]
+    )
+
+    fev1fvc_codes = resolve_codelists(
+        config["fev1fvc_codelist"]
+    )
+
+    fev1fvc_below_70_codes = resolve_codelists(
+        config["fev1fvc_below_70_codelist"]
+    )
+
+    # Clinical events
+
+    # COPDDIAG_DAT: all COPD diagnosis codes
+    COPDDIAG_DAT_copd_diagnosis = events.where(
+        events.snomedct_code.is_in(copd_diagnosis_codes)
+    )
+
+    copd_administrative = events.where(
+        events.snomedct_code.is_in(copd_administrative_codes)
+    )
+
+    copd_resolved = events.where(
+        events.snomedct_code.is_in(copd_resolved_codes)
+    )
+
+    fev1fvc = events.where(
+        events.snomedct_code.is_in(fev1fvc_codes)
+    )
+
+    fev1fvc_below_70 = events.where(
+        events.snomedct_code.is_in(fev1fvc_below_70_codes)
+    )
+
+    # COPDPROC_DAT: administrative codes in preceding 2 years
+    COPDPROC_DAT_copd_administrative_recent = copd_administrative.where(
+        copd_administrative.date > INTERVAL.end_date - years(2)
+    )
+
+    # COPDRES_DAT: latest COPD resolved code
+    COPDRES_DAT_latest_copd_resolved = (
+        copd_resolved.date.maximum_for_patient()
+    )
+
+    COPDDIAG_DAT_earliest_copd_diagnosis = (
+        COPDDIAG_DAT_copd_diagnosis.date.minimum_for_patient()
+    )
+
+    COPDPROC_DAT_earliest_copd_administrative = (
+        COPDPROC_DAT_copd_administrative_recent.date.minimum_for_patient()
+    )
+
+    # COPDEAR_DAT: earliest qualifying COPD event
+    COPDEAR_DAT_copd_earliest = minimum_of(
+        COPDDIAG_DAT_earliest_copd_diagnosis,
+        COPDPROC_DAT_earliest_copd_administrative,
+    )
+
+    # COPDLAT_DAT: earliest qualifying COPD event
+    # strictly after the latest resolution
+
+    earliest_diagnosis_after_resolution = (
+        COPDDIAG_DAT_copd_diagnosis
+        .where(COPDDIAG_DAT_copd_diagnosis.date > COPDRES_DAT_latest_copd_resolved)
+        .date.minimum_for_patient()
+    )
+
+    earliest_administrative_after_resolution = (
+        COPDPROC_DAT_copd_administrative_recent
+        .where(COPDPROC_DAT_copd_administrative_recent.date > COPDRES_DAT_latest_copd_resolved)
+        .date.minimum_for_patient()
+    )
+
+    COPDLAT_DAT_copd_earliest = minimum_of(
+            earliest_diagnosis_after_resolution,
+            earliest_administrative_after_resolution
+        )
+
+    # EUNRESCOPD_DAT: earliest unresolved COPD diagnosis
+
+    EUNRESCOPD_DAT_earliest_unresolved_copd = case(
+        when(COPDRES_DAT_latest_copd_resolved.is_null() 
+             & 
+             COPDEAR_DAT_copd_earliest.is_not_null()).then(
+                 COPDEAR_DAT_copd_earliest
+        ),
+        otherwise=COPDLAT_DAT_copd_earliest,
+    )
+
+    # Qualifying spirometry
+
+    fev1fvc_low = fev1fvc.where(
+        fev1fvc.numeric_value < 0.7
+    )
+
+    # FEV1FVCDIAG_DAT / FEV1FVCL70DIAG_DAT
+
+    FEV1FVCDIAG_DAT_spirometry_around_diagnosis = fev1fvc_low.where(
+        (fev1fvc_low.date >= EUNRESCOPD_DAT_earliest_unresolved_copd - days(93))
+        & (fev1fvc_low.date <= EUNRESCOPD_DAT_earliest_unresolved_copd + days(186))
+    )
+
+    FEV1FVCL70DIAG_DAT_coded_spirometry_around_diagnosis = fev1fvc_below_70.where(
+        (fev1fvc_below_70.date >= EUNRESCOPD_DAT_earliest_unresolved_copd - days(93))
+        & (fev1fvc_below_70.date <= EUNRESCOPD_DAT_earliest_unresolved_copd + days(186))
+    )
+
+    # REG_DAT: registration at achievement date
+
+    registration = practice_registrations.for_patient_on(
+        INTERVAL.end_date
+    )
+
+    registration_date = registration.start_date
+
+    # FEV1FVCREG_DAT / FEV1FVCL70REG_DAT
+
+    FEV1FVCREG_DAT_spirometry_around_registration = fev1fvc_low.where(
+        (fev1fvc_low.date >= registration_date - days(93))
+        & (fev1fvc_low.date <= registration_date + days(186))
+    )
+
+    FEV1FVCL70REG_DAT_coded_spirometry_around_registration = fev1fvc_below_70.where(
+        (fev1fvc_below_70.date >= registration_date - days(93))
+        & (fev1fvc_below_70.date <= registration_date + days(186))
+    )
+
+    # Rule 1: earliest unresolved COPD before 1 April 2023
+
+    rule_1 = (
+        EUNRESCOPD_DAT_earliest_unresolved_copd < "2023-04-01"
+    )
+
+    # Rule 2: COPD from 1 April 2023 with qualifying
+    # spirometry around diagnosis
+
+    rule_2 = (
+        (EUNRESCOPD_DAT_earliest_unresolved_copd >= "2023-04-01")
+        & (
+            FEV1FVCDIAG_DAT_spirometry_around_diagnosis.exists_for_patient()
+            | FEV1FVCL70DIAG_DAT_coded_spirometry_around_diagnosis.exists_for_patient()
+        )
+    )
+
+    # Rule 3: remaining patients with COPD from 1 April
+    # 2023, recent registration and qualifying spirometry
+
+    rule_3 = (
+        ~rule_1
+        & ~rule_2
+        & (EUNRESCOPD_DAT_earliest_unresolved_copd >= "2023-04-01")
+        & (registration_date > INTERVAL.end_date - months(12))
+        & (
+            FEV1FVCREG_DAT_spirometry_around_registration.exists_for_patient()
+            | FEV1FVCL70REG_DAT_coded_spirometry_around_registration.exists_for_patient()
+        )
+    )
+
+    # Rule 4: remaining patients with unresolved COPD
+    # diagnosed on or after 1 April 2023
+
+    rule_4 = (
+        ~rule_1
+        & ~rule_2
+        & ~rule_3
+        & (EUNRESCOPD_DAT_earliest_unresolved_copd >= "2023-04-01")
+        )
+    
+    return rule_1 | rule_2 | rule_3 | rule_4
+
+
+def build_diagnosis_treatment_numerator(config):
+
+    events = clinical_events.where(
+        clinical_events.date <= INTERVAL.end_date
+    )
+
+    medications_in_interval = medications.where(
+        (
+            medications.date >
+            INTERVAL.end_date - months(config["treatment_months"])
+        )
+        &
+        (medications.date <= INTERVAL.end_date)
+    )
+
+    diagnosis_codes = resolve_codelists(config["codelist"])
+    resolved_codes = resolve_codelists(config["resolved_codelist"])
+    treatment_codes = resolve_codelists(config["treatment_codelist"])
+
+    diagnosis = events.where(
+        events.snomedct_code.is_in(diagnosis_codes)
+    )
+
+    resolved = events.where(
+        events.snomedct_code.is_in(resolved_codes)
+    )
+
+    treatment = medications_in_interval.where(
+        medications_in_interval.dmd_code.is_in(treatment_codes)
+    )
+
+    # Rule 1 - diagnosis and treatment within the specified window
+
+    have_diagnosis = diagnosis.exists_for_patient()
+    have_treatment = treatment.exists_for_patient()
+
+    rule_1 = (
+        have_diagnosis
+        &
+        have_treatment
+    )
+
+    # Rule 2 - no resolution after the latest diagnosis
+
+    latest_diagnosis = diagnosis.date.maximum_for_patient()
+
+    if config.get("exclusion_includes_same_day", False):
+        resolved_after_diagnosis = resolved.where(
+            resolved.date >= latest_diagnosis
+        )
+    else:
+        resolved_after_diagnosis = resolved.where(
+            resolved.date > latest_diagnosis
+        )
+
+    rule_2 = (
+        latest_diagnosis.is_not_null()
+        &
+        ~resolved_after_diagnosis.exists_for_patient()
+    )
+
+    # Rule 3 - meets the minimum age requirement
+
+    rule_3 = (
+        patients.age_on(INTERVAL.end_date) >= config["min_age"]
+    )
+
+    return rule_1 & rule_2 & rule_3
+
+
+
 def build_numerator(config):
 
     if config.get("numerator_type") == "custom_ndh":
@@ -359,12 +619,18 @@ def build_numerator(config):
     if config.get("numerator_type") == "custom_osteoporosis_reg2":
         return build_osteoporosis_reg2_numerator(config)
 
+    if config.get("numerator_type") == "custom_copd":
+        return build_copd_numerator(config)
+
+    if config.get("numerator_type") == "custom_diagnosis_treatment":
+        return build_diagnosis_treatment_numerator(config)
+
     return build_disease_numerator(
-    codelist=config["codelist"],
-    resolved_codelist=config["resolved_codelist"],
-    diagnosis_start_date=config.get("diagnosis_start_date"),
-    exclusion_includes_same_day=config.get(
-        "exclusion_includes_same_day", False
-    ),
-    min_age=config.get("min_age")
+        codelist=config["codelist"],
+        resolved_codelist=config["resolved_codelist"],
+        diagnosis_start_date=config.get("diagnosis_start_date"),
+        exclusion_includes_same_day=config.get(
+            "exclusion_includes_same_day", False
+        ),
+        min_age=config.get("min_age"),
     )

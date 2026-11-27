@@ -101,3 +101,27 @@ actions:
     outputs:
       moderately_sensitive:
         csv: output/tables/annual_counts/pyschosis_schizophrenia_bipolar_affective_disorder/*.csv
+  copd_register:
+    run: ehrql:v1 generate-measures analysis/measures.py --output output/tables/annual_counts/chronic_obstructive_pulmonary_disease/:csv
+      -- --disease copd
+    outputs:
+      moderately_sensitive:
+        csv: output/tables/annual_counts/chronic_obstructive_pulmonary_disease/*.csv
+  asthma_register:
+    run: ehrql:v1 generate-measures analysis/measures.py --output output/tables/annual_counts/asthma/:csv
+      -- --disease asthma
+    outputs:
+      moderately_sensitive:
+        csv: output/tables/annual_counts/asthma/*.csv
+  epilepsy_register:
+    run: ehrql:v1 generate-measures analysis/measures.py --output output/tables/annual_counts/epilepsy/:csv
+      -- --disease epilepsy
+    outputs:
+      moderately_sensitive:
+        csv: output/tables/annual_counts/epilepsy/*.csv
+  pad_register:
+    run: ehrql:v1 generate-measures analysis/measures.py --output output/tables/annual_counts/peripheral_arterial_disease/:csv
+      -- --disease pad
+    outputs:
+      moderately_sensitive:
+        csv: output/tables/annual_counts/peripheral_arterial_disease/*.csv

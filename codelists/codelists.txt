@@ -41,3 +41,12 @@ nhsd-primary-care-domain-refsets/ff_cod/20260630/
 nhsd-primary-care-domain-refsets/osteo_cod/20260630/
 nhsd-primary-care-domain-refsets/dxa2_cod/20260630/
 nhsd-primary-care-domain-refsets/mh_cod/20260630/
+nhsd-primary-care-domain-refsets/copddiag_cod/20260630/
+nhsd-primary-care-domain-refsets/fev1fvc_cod/20260630/
+nhsd-primary-care-domain-refsets/fev1fvcl70_cod/20260630/
+nhsd-primary-care-domain-refsets/copdres_cod/20260630/
+nhsd-primary-care-domain-refsets/astres_cod/20260630/
+nhs-drug-refsets/asttrt_cod/20260630/
+nhs-drug-refsets/epildrug_cod/20260630/
+nhsd-primary-care-domain-refsets/pad_cod/20260630/
+nhsd-primary-care-domain-refsets/copdproc_cod/20260630/

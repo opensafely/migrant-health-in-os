@@ -95,6 +95,7 @@ DISEASES = {
         "fragility_fracture_codelist": "fragility_fracture_codelist",
         "resolved_codelist": None,
         "min_age": 50,
+        "max_age": 74,
         "output_name": "osteoporosis_register1",
     },
     "op_reg2": {
@@ -111,4 +112,39 @@ DISEASES = {
             "min_age": None,
             "output_name": "pyschosis_schizophrenia_bipolar_affective_disorder",
         },
+    "copd": {
+        "numerator_type": "custom_copd",
+        "codelist": "copd_diagnosis_codelist",
+        "resolved_codelist": "copd_resolved_codelist",
+        "administrative_codelist": "copd_administrative_codelist",
+        "fev1fvc_codelist": "fev1fvc_codelist",
+        "fev1fvc_below_70_codelist": "fev1fvc_below_70_codelist",
+        "min_age": None,
+        "output_name": "chronic_obstructive_pulmonary_disease",
+    },
+    "asthma": {
+        "numerator_type": "custom_diagnosis_treatment",
+        "codelist": "asthma_codelist",
+        "resolved_codelist": "asthma_resolved_codelist",
+        "treatment_codelist": "asthma_treatment_codelist",
+        "treatment_months": 12,
+        "min_age": 5,
+        "output_name": "asthma",
+    },
+    "epilepsy": {
+            "numerator_type": "custom_diagnosis_treatment",
+            "codelist": "epilepsy_codelist",
+            "resolved_codelist": "epilepsy_resolved_codelist",
+            "treatment_codelist": "epilepsy_treatment_codelist",
+            "treatment_months": 6,
+            "min_age": 18,
+            "output_name": "epilepsy",
+        },
+    "pad": {
+            "codelist": "pad_codelist",
+            "resolved_codelist": None,
+            "min_age": None,
+            "output_name": "peripheral_arterial_disease",
+        },
+
 }
