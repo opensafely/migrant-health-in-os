@@ -1,5 +1,23 @@
 {
   "files": {
+    "nhsd-primary-care-domain-refsets-ethallab_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/ethallab_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/ethallab_cod/20260630/",
+      "downloaded_at": "2026-11-30 13:57:04.534119+00:00Z",
+      "sha": "32f83d0671d0cf25b2abbf985a48ccbe3ae07bdc"
+    },
+    "nhsd-primary-care-domain-refsets-bmival_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/bmival_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/bmival_cod/20260630/",
+      "downloaded_at": "2026-11-30 13:37:12.653857+00:00Z",
+      "sha": "2fc9695c0029388d5d4741e821688e0c4a1b19ee"
+    },
+    "nhsd-primary-care-domain-refsets-bmi30_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/bmi30_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/bmi30_cod/20260630/",
+      "downloaded_at": "2026-11-30 13:35:45.787798+00:00Z",
+      "sha": "37abb798a46519bb448766b0afbd035161b4e284"
+    },
     "nhsd-primary-care-domain-refsets-copdproc_cod.csv": {
       "id": "nhsd-primary-care-domain-refsets/copdproc_cod/20260630",
       "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/copdproc_cod/20260630/",

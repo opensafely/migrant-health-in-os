@@ -228,6 +228,21 @@ pad_codelist = codelist_from_csv(
     column="code"
 )
 
+bmi30_codelist = codelist_from_csv(
+    "codelists/nhsd-primary-care-domain-refsets-bmi30_cod.csv",
+    column="code"
+)
+
+bmi_values_codelist = codelist_from_csv(
+    "codelists/nhsd-primary-care-domain-refsets-bmival_cod.csv",
+    column="code"
+)   
+
+asian_ethnicities_codelist = codelist_from_csv(
+    "codelists/nhsd-primary-care-domain-refsets-ethallab_cod.csv",
+    column="code"
+)
+
 # Migration codelists
 
 all_migrant_codes = codelist_from_csv(

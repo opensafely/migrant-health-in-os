@@ -50,3 +50,6 @@ nhs-drug-refsets/asttrt_cod/20260630/
 nhs-drug-refsets/epildrug_cod/20260630/
 nhsd-primary-care-domain-refsets/pad_cod/20260630/
 nhsd-primary-care-domain-refsets/copdproc_cod/20260630/
+nhsd-primary-care-domain-refsets/bmi30_cod/20260630/
+nhsd-primary-care-domain-refsets/bmival_cod/20260630/
+nhsd-primary-care-domain-refsets/ethallab_cod/20260630/
