@@ -146,5 +146,11 @@ DISEASES = {
             "min_age": None,
             "output_name": "peripheral_arterial_disease",
         },
-
+    "obesity_reg1": {
+            "numerator_type": "custom_obesity_reg1",
+            "codelist": "bmi30_codelist",
+            "bmi_values_codelist": "bmi_values_codelist",
+            "min_age": 18,
+            "output_name": "obesity_register1",
+        },
 }

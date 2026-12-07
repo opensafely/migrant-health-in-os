@@ -125,3 +125,9 @@ actions:
     outputs:
       moderately_sensitive:
         csv: output/tables/annual_counts/peripheral_arterial_disease/*.csv
+  obesity_reg1_register:
+    run: ehrql:v1 generate-measures analysis/measures.py --output output/tables/annual_counts/obesity_reg1/:csv
+      -- --disease obesity_reg1
+    outputs:
+      moderately_sensitive:
+        csv: output/tables/annual_counts/obesity_reg1/*.csv

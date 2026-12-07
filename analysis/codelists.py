@@ -238,8 +238,97 @@ bmi_values_codelist = codelist_from_csv(
     column="code"
 )   
 
-asian_ethnicities_codelist = codelist_from_csv(
+ethallab_codelist = codelist_from_csv(
     "codelists/nhsd-primary-care-domain-refsets-ethallab_cod.csv",
+    column="code"
+)
+
+ethallac_codelist = codelist_from_csv(
+    "codelists/nhsd-primary-care-domain-refsets-ethallac_cod.csv",
+    column="code"
+)
+ethallai_codelist = codelist_from_csv(
+    "codelists/nhsd-primary-care-domain-refsets-ethallai_cod.csv",
+    column="code"
+)   
+
+ethallap_codelist = codelist_from_csv(
+    "codelists/nhsd-primary-care-domain-refsets-ethallap_cod.csv",
+    column="code"
+)   
+
+ethallbc_codelist = codelist_from_csv(
+    "codelists/nhsd-primary-care-domain-refsets-ethallbc_cod.csv",
+    column="code"
+)   
+
+ethallmwa_codelist = codelist_from_csv(
+    "codelists/nhsd-primary-care-domain-refsets-ethallmwa_cod.csv",
+    column="code"
+)   
+
+ethallmwba_codelist = codelist_from_csv(
+    "codelists/nhsd-primary-care-domain-refsets-ethallmwba_cod.csv",
+    column="code"
+)   
+
+ethallmwbc_codelist = codelist_from_csv(
+    "codelists/nhsd-primary-care-domain-refsets-ethallmwbc_cod.csv",
+    column="code"
+)   
+
+ethalloa_codelist = codelist_from_csv(
+    "codelists/nhsd-primary-care-domain-refsets-ethalloa_cod.csv",
+    column="code"
+)   
+
+ethallao_codelist = codelist_from_csv(
+    "codelists/nhsd-primary-care-domain-refsets-ethallao_cod.csv",
+    column="code"
+)   
+
+ethallba_codelist = codelist_from_csv(
+    "codelists/nhsd-primary-care-domain-refsets-ethallba_cod.csv",
+    column="code"
+)
+
+ethallbo_codelist = codelist_from_csv(
+    "codelists/nhsd-primary-care-domain-refsets-ethallbo_cod.csv",
+    column="code"
+)   
+
+ethallmo_codelist = codelist_from_csv(
+    "codelists/nhsd-primary-care-domain-refsets-ethallmo_cod.csv",
+    column="code"
+)   
+
+ethalloo_codelist = codelist_from_csv(
+    "codelists/nhsd-primary-care-domain-refsets-ethalloo_cod.csv",
+    column="code"
+)   
+
+ethallwb_codelist = codelist_from_csv(
+    "codelists/nhsd-primary-care-domain-refsets-ethallwb_cod.csv",
+    column="code"
+)   
+
+ethallwgt_codelist = codelist_from_csv(
+    "codelists/nhsd-primary-care-domain-refsets-ethallwgt_cod.csv",
+    column="code"
+)   
+
+ethallwi_codelist = codelist_from_csv(
+    "codelists/nhsd-primary-care-domain-refsets-ethallwi_cod.csv",
+    column="code"
+)
+
+ethallwo_codelist = codelist_from_csv(
+    "codelists/nhsd-primary-care-domain-refsets-ethallwo_cod.csv",
+    column="code"
+)   
+
+ethnicitynd_codelist = codelist_from_csv(
+    "codelists/nhsd-primary-care-domain-refsets-ethnicitynd_cod.csv",
     column="code"
 )
 

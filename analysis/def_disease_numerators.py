@@ -1,8 +1,9 @@
 
 # A script to define the numerators for the QOF disease registers
 
-from ehrql import INTERVAL
+from ehrql import INTERVAL, case, when, minimum_of, days, months, years
 from ehrql.tables.tpp import clinical_events, patients, medications
+from ehrql.tables.core import practice_registrations
 
 from analysis import codelists
 
@@ -343,11 +344,6 @@ def build_osteoporosis_reg2_numerator(config):
     )
 
 
-
-from ehrql import case, when, minimum_of, days, months, years
-from ehrql.tables.core import practice_registrations
-
-
 def build_copd_numerator(config):
 
     events = clinical_events.where(
@@ -534,6 +530,150 @@ def build_copd_numerator(config):
     return rule_1 | rule_2 | rule_3 | rule_4
 
 
+
+from ehrql import maximum_of, months
+
+
+def build_obesity_ethnicity_variables():
+
+    events = clinical_events.where(
+        clinical_events.date <= INTERVAL.end_date
+    )
+
+    ethnicity_codelists = {
+        "ETHALLAB_DAT": "ethallab_codelist",
+        "ETHALLAC_DAT": "ethallac_codelist",
+        "ETHALLAI_DAT": "ethallai_codelist",
+        "ETHALLAP_DAT": "ethallap_codelist",
+        "ETHALLBC_DAT": "ethallbc_codelist",
+        "ETHALLMWA_DAT": "ethallmwa_codelist",
+        "ETHALLMWBA_DAT": "ethallmwba_codelist",
+        "ETHALLMWBC_DAT": "ethallmwbc_codelist",
+        "ETHALLOA_DAT": "ethalloa_codelist",
+        "ETHALLAO_DAT": "ethallao_codelist",
+        "ETHALLBA_DAT": "ethallba_codelist",
+        "ETHALLBO_DAT": "ethallbo_codelist",
+        "ETHALLMO_DAT": "ethallmo_codelist",
+        "ETHALLOO_DAT": "ethalloo_codelist",
+        "ETHALLWB_DAT": "ethallwb_codelist",
+        "ETHALLWGT_DAT": "ethallwgt_codelist",
+        "ETHALLWI_DAT": "ethallwi_codelist",
+        "ETHALLWO_DAT": "ethallwo_codelist",
+        "ETHNICITYND_DAT": "ethnicitynd_codelist",
+    }
+
+    ethnicity_dates = {}
+
+    # Fields 1-19
+    for field, codelist_name in ethnicity_codelists.items():
+
+        codes = resolve_codelists(codelist_name)
+
+        ethnicity_dates[field] = (
+            events.where(
+                events.snomedct_code.is_in(codes)
+            )
+            .date.maximum_for_patient()
+        )
+
+    # Field 20: ETHJOURLAT_DAT
+    ETHJOURLAT_DAT = maximum_of(
+        *ethnicity_dates.values()
+    )
+
+    # Field 21: ETHJOURBAMELAT_DAT
+    qualifying_fields = [
+        "ETHALLMWBC_DAT",
+        "ETHALLMWBA_DAT",
+        "ETHALLMWA_DAT",
+        "ETHALLAI_DAT",
+        "ETHALLAP_DAT",
+        "ETHALLAB_DAT",
+        "ETHALLAC_DAT",
+        "ETHALLAO_DAT",
+        "ETHALLBA_DAT",
+        "ETHALLBC_DAT",
+        "ETHALLBO_DAT",
+        "ETHALLOA_DAT",
+    ]
+
+    ETHJOURBAMELAT_DAT = maximum_of(
+        *[
+            ethnicity_dates[field]
+            for field in qualifying_fields
+        ]
+    )
+
+    # Field 22: ETHJOURBAME_DAT
+    # A qualifying ethnicity must be the most recent
+    ETHJOURBAME_DAT = (
+        ETHJOURLAT_DAT.is_not_null()
+        & (
+            ETHJOURLAT_DAT
+            == ETHJOURBAMELAT_DAT
+        )
+    )
+
+    return {
+        **ethnicity_dates,
+        "ETHJOURLAT_DAT": ETHJOURLAT_DAT,
+        "ETHJOURBAMELAT_DAT": ETHJOURBAMELAT_DAT,
+        "ETHJOURBAME_DAT": ETHJOURBAME_DAT,
+    }
+
+
+def build_obesity_reg1_numerator(config):
+
+    events = clinical_events.where(
+        (clinical_events.date > INTERVAL.end_date - months(12))
+        & (clinical_events.date <= INTERVAL.end_date)
+    )
+
+    bmi30_codes = resolve_codelists(config["codelist"])
+    bmi_value_codes = resolve_codelists(
+        config["bmi_values_codelist"]
+    )
+
+    # BMI30_DAT
+    bmi30 = events.where(
+        events.snomedct_code.is_in(bmi30_codes)
+    )
+
+    # BMI30VAL_DAT
+    bmi30_values = events.where(
+        events.snomedct_code.is_in(bmi_value_codes)
+        & (events.numeric_value >= 30)
+    )
+
+    # BMI27VAL_DAT
+    bmi27_values = events.where(
+        events.snomedct_code.is_in(bmi_value_codes)
+        & (events.numeric_value >= 27.5)
+    )
+
+    # Derive ethnicity
+    ethnicity = build_obesity_ethnicity_variables()
+
+    # Rule 1: aged 18 or over
+    rule_1 = (
+        patients.age_on(INTERVAL.end_date) >= config["min_age"]
+    )
+
+    # Rule 2: BMI >= 30
+    rule_2 = (
+        bmi30.exists_for_patient()
+        | bmi30_values.exists_for_patient()
+    )
+
+    # Rule 3: qualifying ethnicity and BMI >= 27.5
+    rule_3 = (
+        ethnicity["ETHJOURBAME_DAT"]
+        & bmi27_values.exists_for_patient()
+    )
+
+    return rule_1 & (rule_2 | rule_3)
+
+
 def build_diagnosis_treatment_numerator(config):
 
     events = clinical_events.where(
@@ -624,6 +764,9 @@ def build_numerator(config):
 
     if config.get("numerator_type") == "custom_diagnosis_treatment":
         return build_diagnosis_treatment_numerator(config)
+
+    if config.get("numerator_type") == "custom_obesity_reg1":
+        return build_obesity_reg1_numerator(config)
 
     return build_disease_numerator(
         codelist=config["codelist"],
