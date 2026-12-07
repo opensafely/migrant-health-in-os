@@ -1,64 +1,10 @@
 {
   "files": {
-    "opensafely-date-of-uk-entry.csv": {
-      "id": "opensafely/date-of-uk-entry/64964d8a",
-      "url": "https://www.opencodelists.org/codelist/opensafely/date-of-uk-entry/64964d8a/",
-      "downloaded_at": "2026-09-24 11:54:42.986243+00:00Z",
-      "sha": "b0ff7e0849145ea32f7bf6233dd8eb04e0958cf3"
-    },
-    "opensafely-trafficking-and-modern-slavery.csv": {
-      "id": "opensafely/trafficking-and-modern-slavery/0074bbad",
-      "url": "https://www.opencodelists.org/codelist/opensafely/trafficking-and-modern-slavery/0074bbad/",
-      "downloaded_at": "2026-09-24 11:54:18.368803+00:00Z",
-      "sha": "c315d06d1b78dd3b77630e6b38a700338b763b45"
-    },
-    "opensafely-british-ethnicities.csv": {
-      "id": "opensafely/british-ethnicities/6a897fb0",
-      "url": "https://www.opencodelists.org/codelist/opensafely/british-ethnicities/6a897fb0/",
-      "downloaded_at": "2026-09-24 11:53:46.302239+00:00Z",
-      "sha": "b29fb0154f75840482e61f4a66d62af208b31529"
-    },
-    "opensafely-interpreter-required.csv": {
-      "id": "opensafely/interpreter-required/46c26a04",
-      "url": "https://www.opencodelists.org/codelist/opensafely/interpreter-required/46c26a04/",
-      "downloaded_at": "2026-09-24 11:53:19.095521+00:00Z",
-      "sha": "5c17d81096990234b1917cfafcb76f64feec69d5"
-    },
-    "opensafely-english-not-main-language.csv": {
-      "id": "opensafely/english-not-main-language/2db2f6cf",
-      "url": "https://www.opencodelists.org/codelist/opensafely/english-not-main-language/2db2f6cf/",
-      "downloaded_at": "2026-09-24 11:52:55.230058+00:00Z",
-      "sha": "5946d7896fc087ea9853a0877a787cf89a7246bf"
-    },
-    "opensafely-asylum-or-refugee-status.csv": {
-      "id": "opensafely/asylum-or-refugee-status/209cb9e0",
-      "url": "https://www.opencodelists.org/codelist/opensafely/asylum-or-refugee-status/209cb9e0/",
-      "downloaded_at": "2026-09-24 11:52:26.741181+00:00Z",
-      "sha": "ecd46bc32ff596afcb298dc249588fbe0efc907b"
-    },
-    "opensafely-immigration-status-excl-refugee-asylum.csv": {
-      "id": "opensafely/immigration-status-excl-refugee-asylum/6a18086d",
-      "url": "https://www.opencodelists.org/codelist/opensafely/immigration-status-excl-refugee-asylum/6a18086d/",
-      "downloaded_at": "2026-09-24 11:51:33.461562+00:00Z",
-      "sha": "74bb584b67e52636941b4a3578b0a1a5a58790b2"
-    },
-    "opensafely-born-outside-the-uk.csv": {
-      "id": "opensafely/born-outside-the-uk/51089538",
-      "url": "https://www.opencodelists.org/codelist/opensafely/born-outside-the-uk/51089538/",
-      "downloaded_at": "2026-09-24 11:51:09.108849+00:00Z",
-      "sha": "9029f3a1e72f92754b2e324b871a25801bde4e61"
-    },
-    "opensafely-born-in-the-uk.csv": {
-      "id": "opensafely/born-in-the-uk/6225f7e6",
-      "url": "https://www.opencodelists.org/codelist/opensafely/born-in-the-uk/6225f7e6/",
-      "downloaded_at": "2026-09-24 11:50:49.498474+00:00Z",
-      "sha": "e5150384c2d29110330fe723688c2e0aec6a947d"
-    },
-    "opensafely-migration-status.csv": {
-      "id": "opensafely/migration-status/459d112c",
-      "url": "https://www.opencodelists.org/codelist/opensafely/migration-status/459d112c/",
-      "downloaded_at": "2026-09-24 11:50:17.357416+00:00Z",
-      "sha": "c83a36473a68705f30c337867ea4a5c6f8f4066f"
+    "nhsd-primary-care-domain-refsets-dmres_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/dmres_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/dmres_cod/20260630/",
+      "downloaded_at": "2026-09-24 10:05:16.899554+00:00Z",
+      "sha": "57682a6345da78472609f01f1ca065ace27fcb43"
     },
     "nhsd-primary-care-domain-refsets-dm_cod.csv": {
       "id": "nhsd-primary-care-domain-refsets/dm_cod/20260630",
@@ -66,11 +12,431 @@
       "downloaded_at": "2026-09-24 10:05:48.153329+00:00Z",
       "sha": "9351d8be930d1f9b4af9dc3a79a3cac32b49dd04"
     },
-    "nhsd-primary-care-domain-refsets-dmres_cod.csv": {
-      "id": "nhsd-primary-care-domain-refsets/dmres_cod/20260630",
-      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/dmres_cod/20260630/",
-      "downloaded_at": "2026-09-24 10:05:16.899554+00:00Z",
-      "sha": "57682a6345da78472609f01f1ca065ace27fcb43"
+    "opensafely-migration-status.csv": {
+      "id": "opensafely/migration-status/459d112c",
+      "url": "https://www.opencodelists.org/codelist/opensafely/migration-status/459d112c/",
+      "downloaded_at": "2026-09-24 11:50:17.357416+00:00Z",
+      "sha": "c83a36473a68705f30c337867ea4a5c6f8f4066f"
+    },
+    "opensafely-born-in-the-uk.csv": {
+      "id": "opensafely/born-in-the-uk/6225f7e6",
+      "url": "https://www.opencodelists.org/codelist/opensafely/born-in-the-uk/6225f7e6/",
+      "downloaded_at": "2026-09-24 11:50:49.498474+00:00Z",
+      "sha": "e5150384c2d29110330fe723688c2e0aec6a947d"
+    },
+    "opensafely-born-outside-the-uk.csv": {
+      "id": "opensafely/born-outside-the-uk/51089538",
+      "url": "https://www.opencodelists.org/codelist/opensafely/born-outside-the-uk/51089538/",
+      "downloaded_at": "2026-09-24 11:51:09.108849+00:00Z",
+      "sha": "9029f3a1e72f92754b2e324b871a25801bde4e61"
+    },
+    "opensafely-immigration-status-excl-refugee-asylum.csv": {
+      "id": "opensafely/immigration-status-excl-refugee-asylum/6a18086d",
+      "url": "https://www.opencodelists.org/codelist/opensafely/immigration-status-excl-refugee-asylum/6a18086d/",
+      "downloaded_at": "2026-09-24 11:51:33.461562+00:00Z",
+      "sha": "74bb584b67e52636941b4a3578b0a1a5a58790b2"
+    },
+    "opensafely-asylum-or-refugee-status.csv": {
+      "id": "opensafely/asylum-or-refugee-status/209cb9e0",
+      "url": "https://www.opencodelists.org/codelist/opensafely/asylum-or-refugee-status/209cb9e0/",
+      "downloaded_at": "2026-09-24 11:52:26.741181+00:00Z",
+      "sha": "ecd46bc32ff596afcb298dc249588fbe0efc907b"
+    },
+    "opensafely-english-not-main-language.csv": {
+      "id": "opensafely/english-not-main-language/2db2f6cf",
+      "url": "https://www.opencodelists.org/codelist/opensafely/english-not-main-language/2db2f6cf/",
+      "downloaded_at": "2026-09-24 11:52:55.230058+00:00Z",
+      "sha": "5946d7896fc087ea9853a0877a787cf89a7246bf"
+    },
+    "opensafely-interpreter-required.csv": {
+      "id": "opensafely/interpreter-required/46c26a04",
+      "url": "https://www.opencodelists.org/codelist/opensafely/interpreter-required/46c26a04/",
+      "downloaded_at": "2026-09-24 11:53:19.095521+00:00Z",
+      "sha": "5c17d81096990234b1917cfafcb76f64feec69d5"
+    },
+    "opensafely-british-ethnicities.csv": {
+      "id": "opensafely/british-ethnicities/6a897fb0",
+      "url": "https://www.opencodelists.org/codelist/opensafely/british-ethnicities/6a897fb0/",
+      "downloaded_at": "2026-09-24 11:53:46.302239+00:00Z",
+      "sha": "b29fb0154f75840482e61f4a66d62af208b31529"
+    },
+    "opensafely-trafficking-and-modern-slavery.csv": {
+      "id": "opensafely/trafficking-and-modern-slavery/0074bbad",
+      "url": "https://www.opencodelists.org/codelist/opensafely/trafficking-and-modern-slavery/0074bbad/",
+      "downloaded_at": "2026-09-24 11:54:18.368803+00:00Z",
+      "sha": "c315d06d1b78dd3b77630e6b38a700338b763b45"
+    },
+    "opensafely-date-of-uk-entry.csv": {
+      "id": "opensafely/date-of-uk-entry/64964d8a",
+      "url": "https://www.opencodelists.org/codelist/opensafely/date-of-uk-entry/64964d8a/",
+      "downloaded_at": "2026-09-24 11:54:42.986243+00:00Z",
+      "sha": "b0ff7e0849145ea32f7bf6233dd8eb04e0958cf3"
+    },
+    "nhsd-primary-care-domain-refsets-afib_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/afib_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/afib_cod/20260630/",
+      "downloaded_at": "2026-11-17 20:59:15.545317+00:00Z",
+      "sha": "f725c17fabdbc9afda40bca63fa773b6bd984f01"
+    },
+    "nhsd-primary-care-domain-refsets-afibres_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/afibres_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/afibres_cod/20260630/",
+      "downloaded_at": "2026-11-17 21:02:06.554864+00:00Z",
+      "sha": "d2f4cc1be287ae2dd22061ad6952160f263aa270"
+    },
+    "nhsd-primary-care-domain-refsets-chd_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/chd_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/chd_cod/20260630/",
+      "downloaded_at": "2026-11-17 21:14:39.831870+00:00Z",
+      "sha": "f6d9ed905842cc16d1b9c30c77faa1c2135e57df"
+    },
+    "nhsd-primary-care-domain-refsets-hf_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/hf_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/hf_cod/20260630/",
+      "downloaded_at": "2026-11-17 21:43:28.062138+00:00Z",
+      "sha": "47e5bb73f582923d19f5e689af2e9acc2696e8e7"
+    },
+    "nhsd-primary-care-domain-refsets-hfres_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/hfres_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/hfres_cod/20260630/",
+      "downloaded_at": "2026-11-17 21:46:03.371461+00:00Z",
+      "sha": "31f7b48569d24259d4da0e6cb77d0468638804b3"
+    },
+    "nhsd-primary-care-domain-refsets-hyp_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/hyp_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/hyp_cod/20260630/",
+      "downloaded_at": "2026-11-18 11:43:59.661390+00:00Z",
+      "sha": "f94870510a3550ff79710b2d88b551812bb2fb3b"
+    },
+    "nhsd-primary-care-domain-refsets-hypres_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/hypres_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/hypres_cod/20260630/",
+      "downloaded_at": "2026-11-18 11:45:17.703121+00:00Z",
+      "sha": "8f94d85f3bb7977e96d742a6b0a48551e0f674a2"
+    },
+    "nhsd-primary-care-domain-refsets-strk_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/strk_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/strk_cod/20260630/",
+      "downloaded_at": "2026-11-18 12:05:54.184789+00:00Z",
+      "sha": "14a9a227bebbe509459f1bbedd9ceb903a50d4d7"
+    },
+    "nhsd-primary-care-domain-refsets-tia_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/tia_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/tia_cod/20260630/",
+      "downloaded_at": "2026-11-18 12:06:07.642117+00:00Z",
+      "sha": "582c570c9e3f0229587e15ae38a343042efce060"
+    },
+    "nhsd-primary-care-domain-refsets-ndh_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/ndh_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/ndh_cod/20260630/",
+      "downloaded_at": "2026-11-18 15:45:32.347956+00:00Z",
+      "sha": "120f0dd3ef94e1c34e38b12ee088a00ba3f21b6e"
+    },
+    "nhsd-primary-care-domain-refsets-igt_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/igt_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/igt_cod/20260630/",
+      "downloaded_at": "2026-11-18 15:47:52.121080+00:00Z",
+      "sha": "24c31b7e81476995b2518f2d5a78ababe7787dc1"
+    },
+    "nhsd-primary-care-domain-refsets-gestdiab_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/gestdiab_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/gestdiab_cod/20260630/",
+      "downloaded_at": "2026-11-18 15:49:41.445524+00:00Z",
+      "sha": "dace60e651a7ff2545aae5cece961fc652610b0e"
+    },
+    "nhsd-primary-care-domain-refsets-prd_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/prd_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/prd_cod/20260630/",
+      "downloaded_at": "2026-11-18 15:50:59.592210+00:00Z",
+      "sha": "9467e58f025f27962f82a54305c43f5a4b23c890"
+    },
+    "nhsd-primary-care-domain-refsets-ast_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/ast_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/ast_cod/20260630/",
+      "downloaded_at": "2026-11-19 10:43:48.880766+00:00Z",
+      "sha": "40b9e08f0468a0cb15af222d626da906d029911f"
+    },
+    "nhsd-primary-care-domain-refsets-dem_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/dem_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/dem_cod/20260630/",
+      "downloaded_at": "2026-11-19 11:08:28.451652+00:00Z",
+      "sha": "72828d8d3c61aa43d69ebccd510752a72cfbbaaa"
+    },
+    "nhsd-primary-care-domain-refsets-can_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/can_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/can_cod/20260630/",
+      "downloaded_at": "2026-11-19 11:15:32.534737+00:00Z",
+      "sha": "f13529cf1d0a2e810fe0530b6b70620ad39ecdc1"
+    },
+    "nhsd-primary-care-domain-refsets-ckd_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/ckd_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/ckd_cod/20260630/",
+      "downloaded_at": "2026-11-19 11:32:58.858912+00:00Z",
+      "sha": "2e2e33d85817844bb8922fc6c87583c898f61ec5"
+    },
+    "nhsd-primary-care-domain-refsets-ckd1and2_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/ckd1and2_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/ckd1and2_cod/20260630/",
+      "downloaded_at": "2026-11-19 11:34:19.184220+00:00Z",
+      "sha": "24d9026bc73287f24b3fb09a23c69f4ce8238c06"
+    },
+    "nhsd-primary-care-domain-refsets-ckdres_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/ckdres_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/ckdres_cod/20260630/",
+      "downloaded_at": "2026-11-19 11:41:59.783992+00:00Z",
+      "sha": "906aa0513f26af3e97e0563362a84636d21f6d5a"
+    },
+    "nhsd-primary-care-domain-refsets-depr_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/depr_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/depr_cod/20260630/",
+      "downloaded_at": "2026-11-19 12:55:59.124965+00:00Z",
+      "sha": "95686e18f893e004b9fe46284c758a928386f233"
+    },
+    "nhsd-primary-care-domain-refsets-depres_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/depres_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/depres_cod/20260630/",
+      "downloaded_at": "2026-11-19 12:57:20.422278+00:00Z",
+      "sha": "f76c7ec24e3149b2b8836269c01be415573c6b52"
+    },
+    "nhsd-primary-care-domain-refsets-epil_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/epil_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/epil_cod/20260630/",
+      "downloaded_at": "2026-11-19 13:41:11.886977+00:00Z",
+      "sha": "61d301308ce075d6a5ccdece283f13dea4bb9c24"
+    },
+    "nhsd-primary-care-domain-refsets-epilres_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/epilres_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/epilres_cod/20260630/",
+      "downloaded_at": "2026-11-19 13:42:39.184739+00:00Z",
+      "sha": "4d2e5120cf6fe6a1d88ca08b4f05b91eefab9325"
+    },
+    "nhsd-primary-care-domain-refsets-ld_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/ld_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/ld_cod/20260630/",
+      "downloaded_at": "2026-11-19 14:03:53.011416+00:00Z",
+      "sha": "9c4cfb07e93ece9e680929446195e5a7c55a9fb2"
+    },
+    "nhsd-primary-care-domain-refsets-ldrem_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/ldrem_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/ldrem_cod/20260630/",
+      "downloaded_at": "2026-11-19 14:04:33.270534+00:00Z",
+      "sha": "47a29868086925783dee71db4eb268345bf0ec0f"
+    },
+    "nhsd-primary-care-domain-refsets-rarth_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/rarth_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/rarth_cod/20260630/",
+      "downloaded_at": "2026-11-19 14:21:49.177181+00:00Z",
+      "sha": "0a66ad781c8deff1f5a27c0ea6010651232995ca"
+    },
+    "nhsd-primary-care-domain-refsets-dxa_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/dxa_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/dxa_cod/20260630/",
+      "downloaded_at": "2026-11-23 12:39:29.167825+00:00Z",
+      "sha": "549a0aefe5d737fdd1a62a807dff64c56f1ccc4e"
+    },
+    "nhsd-primary-care-domain-refsets-ff_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/ff_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/ff_cod/20260630/",
+      "downloaded_at": "2026-11-23 12:43:16.699585+00:00Z",
+      "sha": "98349fd19e65b41a180fe364c4ae83275ec7f3e0"
+    },
+    "nhsd-primary-care-domain-refsets-osteo_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/osteo_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/osteo_cod/20260630/",
+      "downloaded_at": "2026-11-23 12:47:17.655837+00:00Z",
+      "sha": "5ae9284e23ee3a1c070f41ea9a1d9a6781397d30"
+    },
+    "nhsd-primary-care-domain-refsets-dxa2_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/dxa2_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/dxa2_cod/20260630/",
+      "downloaded_at": "2026-11-23 12:49:06.454334+00:00Z",
+      "sha": "73fb9eb610d3833f3a2e9a703e9465efa639dd36"
+    },
+    "nhsd-primary-care-domain-refsets-mh_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/mh_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/mh_cod/20260630/",
+      "downloaded_at": "2026-11-23 15:06:39.779086+00:00Z",
+      "sha": "3dcbe5f9740778ac8d5e87c250aaf3295000056a"
+    },
+    "nhsd-primary-care-domain-refsets-copddiag_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/copddiag_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/copddiag_cod/20260630/",
+      "downloaded_at": "2026-11-23 15:55:12.002570+00:00Z",
+      "sha": "ba32f930acec15817bec3aacf682922bab267cd9"
+    },
+    "nhsd-primary-care-domain-refsets-fev1fvc_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/fev1fvc_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/fev1fvc_cod/20260630/",
+      "downloaded_at": "2026-11-23 16:06:38.711910+00:00Z",
+      "sha": "ee745d9e93d48853c2dfcd880dbb28c4d216630d"
+    },
+    "nhsd-primary-care-domain-refsets-fev1fvcl70_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/fev1fvcl70_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/fev1fvcl70_cod/20260630/",
+      "downloaded_at": "2026-11-23 19:13:51.410241+00:00Z",
+      "sha": "329037d0cec802df5235461f3a246bdbed959a91"
+    },
+    "nhsd-primary-care-domain-refsets-copdres_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/copdres_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/copdres_cod/20260630/",
+      "downloaded_at": "2026-11-23 20:19:47.793193+00:00Z",
+      "sha": "58b2a092a7379250596e0a46897d1ae8e95277ca"
+    },
+    "nhsd-primary-care-domain-refsets-astres_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/astres_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/astres_cod/20260630/",
+      "downloaded_at": "2026-11-25 12:11:31.070431+00:00Z",
+      "sha": "98e2d004cc77c059f3383e22b6d909c561439040"
+    },
+    "nhs-drug-refsets-asttrt_cod.csv": {
+      "id": "nhs-drug-refsets/asttrt_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhs-drug-refsets/asttrt_cod/20260630/",
+      "downloaded_at": "2026-11-25 13:07:16.924111+00:00Z",
+      "sha": "efa379a788ffb76c282b211460a65ff772b28ac5"
+    },
+    "nhs-drug-refsets-epildrug_cod.csv": {
+      "id": "nhs-drug-refsets/epildrug_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhs-drug-refsets/epildrug_cod/20260630/",
+      "downloaded_at": "2026-11-25 13:39:35.365872+00:00Z",
+      "sha": "22d7e5b703bd9555e7666753191b19cf3b505635"
+    },
+    "nhsd-primary-care-domain-refsets-pad_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/pad_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/pad_cod/20260630/",
+      "downloaded_at": "2026-11-25 13:44:26.333486+00:00Z",
+      "sha": "f3a33d8792fcd458f728b4dbaed103e5cead9a0c"
+    },
+    "nhsd-primary-care-domain-refsets-copdproc_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/copdproc_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/copdproc_cod/20260630/",
+      "downloaded_at": "2026-11-25 14:52:57.794700+00:00Z",
+      "sha": "8cc322ea66c63ba1693ae0f7a576b664c6dabe95"
+    },
+    "nhsd-primary-care-domain-refsets-bmi30_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/bmi30_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/bmi30_cod/20260630/",
+      "downloaded_at": "2026-11-30 13:35:45.787798+00:00Z",
+      "sha": "37abb798a46519bb448766b0afbd035161b4e284"
+    },
+    "nhsd-primary-care-domain-refsets-bmival_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/bmival_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/bmival_cod/20260630/",
+      "downloaded_at": "2026-11-30 13:37:12.653857+00:00Z",
+      "sha": "2fc9695c0029388d5d4741e821688e0c4a1b19ee"
+    },
+    "nhsd-primary-care-domain-refsets-ethallab_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/ethallab_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/ethallab_cod/20260630/",
+      "downloaded_at": "2026-11-30 13:57:04.534119+00:00Z",
+      "sha": "32f83d0671d0cf25b2abbf985a48ccbe3ae07bdc"
+    },
+    "nhsd-primary-care-domain-refsets-ethallac_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/ethallac_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/ethallac_cod/20260630/",
+      "downloaded_at": "2026-12-07 18:16:47.725822+00:00Z",
+      "sha": "9134978b69040b426991d67e0d4f3d27597332a2"
+    },
+    "nhsd-primary-care-domain-refsets-ethallai_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/ethallai_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/ethallai_cod/20260630/",
+      "downloaded_at": "2026-12-07 18:17:26.112075+00:00Z",
+      "sha": "3a08438004db5caf514fd85dc64de39a5801fe73"
+    },
+    "nhsd-primary-care-domain-refsets-ethallap_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/ethallap_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/ethallap_cod/20260630/",
+      "downloaded_at": "2026-12-07 18:18:17.829210+00:00Z",
+      "sha": "4245918bb96a35edbf9ab813d3c5ec84dcc0f766"
+    },
+    "nhsd-primary-care-domain-refsets-ethallbc_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/ethallbc_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/ethallbc_cod/20260630/",
+      "downloaded_at": "2026-12-07 18:18:44.388427+00:00Z",
+      "sha": "5980d237657242418a4544090bc293d086f12c57"
+    },
+    "nhsd-primary-care-domain-refsets-ethallmwa_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/ethallmwa_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/ethallmwa_cod/20260630/",
+      "downloaded_at": "2026-12-07 18:19:15.938937+00:00Z",
+      "sha": "af2811d6dabfc434fc5250c69ae451daaa6adaec"
+    },
+    "nhsd-primary-care-domain-refsets-ethallmwba_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/ethallmwba_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/ethallmwba_cod/20260630/",
+      "downloaded_at": "2026-12-07 18:19:43.902664+00:00Z",
+      "sha": "916fc9bc7dee62cbce37878e9a800cf75c99fc27"
+    },
+    "nhsd-primary-care-domain-refsets-ethallmwbc_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/ethallmwbc_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/ethallmwbc_cod/20260630/",
+      "downloaded_at": "2026-12-07 18:20:21.633468+00:00Z",
+      "sha": "34ecbb5e48ade65e14068d6e8447b665f84f903e"
+    },
+    "nhsd-primary-care-domain-refsets-ethalloa_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/ethalloa_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/ethalloa_cod/20260630/",
+      "downloaded_at": "2026-12-07 18:20:50.164903+00:00Z",
+      "sha": "d9477cc9bbaf12e69f402ce57769d8213fb0370e"
+    },
+    "nhsd-primary-care-domain-refsets-ethallao_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/ethallao_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/ethallao_cod/20260630/",
+      "downloaded_at": "2026-12-07 18:21:20.882075+00:00Z",
+      "sha": "6f5190a906bb17c59bdb06d5f8f69d9ed950e14b"
+    },
+    "nhsd-primary-care-domain-refsets-ethallba_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/ethallba_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/ethallba_cod/20260630/",
+      "downloaded_at": "2026-12-07 18:21:48.180095+00:00Z",
+      "sha": "f538cbe7885ac332840df95f15fd966b32cb6bcb"
+    },
+    "nhsd-primary-care-domain-refsets-ethallbo_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/ethallbo_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/ethallbo_cod/20260630/",
+      "downloaded_at": "2026-12-07 18:22:14.955928+00:00Z",
+      "sha": "024caa04f647e462b66ab04b10aa5b76e212e7b9"
+    },
+    "nhsd-primary-care-domain-refsets-ethallmo_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/ethallmo_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/ethallmo_cod/20260630/",
+      "downloaded_at": "2026-12-07 18:22:43.856014+00:00Z",
+      "sha": "6812891a84837b155e0983fd45f3d894a9ce1883"
+    },
+    "nhsd-primary-care-domain-refsets-ethalloo_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/ethalloo_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/ethalloo_cod/20260630/",
+      "downloaded_at": "2026-12-07 18:23:29.052131+00:00Z",
+      "sha": "c294fb1640426477a9d7b085fed5ea3030baa8b0"
+    },
+    "nhsd-primary-care-domain-refsets-ethallwb_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/ethallwb_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/ethallwb_cod/20260630/",
+      "downloaded_at": "2026-12-07 18:24:22.890477+00:00Z",
+      "sha": "01e54b9ac78d1e6939578622a7dce4f127124a53"
+    },
+    "nhsd-primary-care-domain-refsets-ethallwgt_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/ethallwgt_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/ethallwgt_cod/20260630/",
+      "downloaded_at": "2026-12-07 18:25:34.834225+00:00Z",
+      "sha": "e6936c711ca47a67f25bb9f8e49fac30ae97b721"
+    },
+    "nhsd-primary-care-domain-refsets-ethallwi_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/ethallwi_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/ethallwi_cod/20260630/",
+      "downloaded_at": "2026-12-07 18:26:00.816936+00:00Z",
+      "sha": "77f783b2ee6168009d7f9af93297af448a3d2e64"
+    },
+    "nhsd-primary-care-domain-refsets-ethallwo_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/ethallwo_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/ethallwo_cod/20260630/",
+      "downloaded_at": "2026-12-07 18:26:34.742990+00:00Z",
+      "sha": "8f5bc2ede53f93a215d9857362175d430ff6cd66"
+    },
+    "nhsd-primary-care-domain-refsets-ethnicitynd_cod.csv": {
+      "id": "nhsd-primary-care-domain-refsets/ethnicitynd_cod/20260630",
+      "url": "https://www.opencodelists.org/codelist/nhsd-primary-care-domain-refsets/ethnicitynd_cod/20260630/",
+      "downloaded_at": "2026-12-07 18:27:03.183638+00:00Z",
+      "sha": "d9aa2784054ce74dc15c74353a3e74bc93d584c2"
     }
   }
 }
