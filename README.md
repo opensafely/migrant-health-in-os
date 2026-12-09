@@ -1,10 +1,12 @@
 # migrant-health-in-os
 
-This repository contains is one of three repositories that derives analysis for the following OpenSAFELY project: https://jobs.opensafely.org/a-profile-of-migrants-health-using-opensafely/.  
+This repository contains is one of three repositories that derive analysis for the following OpenSAFELY project: https://jobs.opensafely.org/a-profile-of-migrants-health-using-opensafely/.  
 
 The code in this repository derives patient registers for all conditions included in QOF 2026 business rules (v51): https://digital.nhs.uk/data-and-information/data-collections-and-data-sets/data-collections/primary-care-business-rules/business-rules/quality-and-outcomes-framework-qof-business-rules-v51-2026/ (accessed 19/11/2026). 
 
-Denominators for disease registers that have age thresholds are also age-specific, as per the QOF technical annex: https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26/technical-annex (accessed 19/11/2026)
+Denominators for disease registers that have age thresholds are also age-specific, as per the QOF technical annex: https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26/technical-annex (accessed 19/11/2026).
+
+For each QOF prevalence, there are two denominators - number of eligible registered individuals (main outcomes) and person-time (exploratory outcome). 
 
 # structure of the repository 
 
