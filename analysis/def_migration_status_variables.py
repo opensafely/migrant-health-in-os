@@ -1,7 +1,20 @@
-# A script to define the migration status variables used in the analysis
+# #############################################################################
+# Migration indicators and migration status classification in OpenSAFELY-TPP
+# - Author: Yamina Boukari
+# - Bennett Institute for Applied Data Science, University of Oxford, 2026
+# #############################################################################
+
+# This script defines reusable variables and functions for:
+#   1) identifying migration-related SNOMED CT codes recorded between
+#      birth and a specified date, excluding events dated after death
+#   2) generating patient-level Boolean indicators for each migration-related
+#      codelist
+#   3) classifying individuals into three migration status categories
+#      (Migrant, Non-migrant and Unknown) based on recorded evidence
 
 from ehrql import case, when
 from ehrql.tables.tpp import clinical_events, patients
+from analysis.def_utilities import build_date_of_death
 import codelists
 
 migrant_flags = {
@@ -16,38 +29,64 @@ migrant_flags = {
     "date_of_uk_entry": codelists.date_of_uk_entry
 }
 
+
 def build_migrant_indicators(date):
+
+    date_of_death = build_date_of_death()
 
     return {
         name: (
             clinical_events
             .where(clinical_events.snomedct_code.is_in(codes))
             .where(clinical_events.date.is_on_or_between(patients.date_of_birth, date))
-            .where((clinical_events.date.is_on_or_before(patients.date_of_death)) | (patients.date_of_death.is_null()))
+            .where((clinical_events.date.is_on_or_before(date_of_death)) | (date_of_death.is_null()))
             .exists_for_patient()
         )
         for name, codes in migrant_flags.items()
     }
-   
 
 def build_mig_status_3_cat(migrant_indicators):
     """
-    3-category migrant status:
-      - "Migrant" if migrant_indicators["migrant"] OR migrant_indicators["date_of_uk_entry"] is TRUE
-      - "Non-migrant" if born_in_uk OR british_ethnicities AND no migrant code)
-      - "Unknown" otherwise
-    """
-    migrant = migrant_indicators.get("any_migrant", False)
-    date_of_uk_entry  = migrant_indicators.get("date_of_uk_entry", False)
-    born_in_uk = migrant_indicators.get("born_in_uk", False)
-    british_ethnicities = migrant_indicators.get("british_ethnicities", False)
+    Classify patients into three migration status categories
+    based on recorded migration-related SNOMED CT codes.
 
-    migrant_cond = (migrant | date_of_uk_entry) & ~born_in_uk
-    non_migrant_cond = born_in_uk | ((british_ethnicities) & ~migrant_cond)
+    Migrant:
+        At least one migration-related code or date of UK
+        entry code, and no recorded UK country of birth code.
+
+    Non-migrant:
+        At least one UK country of birth code, or at least
+        one British ethnicity code in the absence of both
+        migration-related codes and date of UK entry codes.
+
+    Unknown:
+        No recorded evidence meeting either the migrant
+        or non-migrant classification criteria.
+
+    Classification hierarchy:
+        UK country of birth takes precedence over all
+        other migration indicators. Migration-related
+        codes and date of UK entry codes take precedence
+        over British ethnicity.
+
+    Classification is based on recorded evidence and does
+    not necessarily reflect an individual's true migration
+    status.
+
+    """
+    migrant = migrant_indicators["any_migrant"]
+    date_of_uk_entry = migrant_indicators["date_of_uk_entry"]
+    born_in_uk = migrant_indicators["born_in_uk"]
+    british_ethnicities = migrant_indicators["british_ethnicities"]
+
+    migration_evidence = migrant | date_of_uk_entry
+
+    migrant_cond = migration_evidence & ~born_in_uk
+
+    non_migrant_cond = born_in_uk | (british_ethnicities & ~migration_evidence)
 
     return case(
         when(migrant_cond).then("Migrant"),
         when(non_migrant_cond).then("Non-migrant"),
         otherwise="Unknown"
     )
-
