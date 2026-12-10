@@ -68,7 +68,7 @@ eligible_group, registration_duration = apply_age_restriction(
 
 
 measures.define_measure(
-    name=f"{disease_name}_by_mig_status",
+    name=f"{disease_name}_by_mig_status_with_subgroups",
     denominator=eligible_group,
     numerator=numerator,
     group_by={
