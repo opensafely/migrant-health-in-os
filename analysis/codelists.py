@@ -1,3 +1,29 @@
+# #############################################################################
+# Definition of codelists for QOF disease registers and migration status
+# in OpenSAFELY-TPP
+# - Author: Yamina Boukari
+# - Bennett Institute for Applied Data Science, University of Oxford, 2026
+# #############################################################################
+
+# This script imports and defines the codelists used to identify disease
+# register membership and migration status.
+
+# Specifically, this script:
+#   1) imports NHS primary care domain reference sets used to define
+#      Quality and Outcomes Framework (QOF) disease registers, including
+#      diagnosis, resolution, exclusion and clinical investigation codes
+#   2) imports NHS drug reference sets used to identify disease-specific
+#      treatments
+#   3) combines relevant codelists where required by the QOF definitions
+#   4) imports ethnicity codelists used in the obesity register definition
+#   5) imports migration-related codelists used to generate
+#      migration indicators and classify individuals by migration status,
+#      which are based on the migration short data report project  
+
+# These codelists are used in def_disease_numerators.py, qof_dictionary.py and
+# def_migration_status_variables.py to generate annual disease estimates
+# overall and by migration status.
+
 from ehrql import codelist_from_csv
 
 # QOF - codelists for registries 

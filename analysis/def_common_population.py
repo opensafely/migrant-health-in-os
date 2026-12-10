@@ -1,31 +1,33 @@
+# #############################################################################
+# Definition of the common study population for annual estimates in OpenSAFELY-TPP
+# - Author: Yamina Boukari
+# - Bennett Institute for Applied Data Science, University of Oxford, 2026
+# #############################################################################
+
+# This script defines reusable functions for constructing the denominators
+# used in the annual disease estimates.
+
+# Specifically, this script:
+#   1) identifies individuals who are alive and registered with a GP
+#      practice at the end of each annual interval
+#   2) identifies practice registrations that overlap each annual interval
+#   3) calculates registration duration in days within each annual interval
+#   4) applies disease-specific minimum and/or maximum age restrictions
+#      to both the eligible population and registration duration
+
+# Age eligibility is assessed at the end of each annual interval.
+
+# The functions are called within measures.py to generate annual disease
+# estimates using either the eligible population at the end of each
+# interval or registration duration as the denominator.
 
 from ehrql import INTERVAL, maximum_of, minimum_of, case, when
-
-from ehrql.tables.tpp import patients, practice_registrations, ons_deaths
+from ehrql.tables.tpp import patients, practice_registrations
+from analysis.def_utilities import build_date_of_death
 
 def build_common_population():
 
-    date_of_death = case(
-        when(
-            patients.date_of_death.is_not_null()
-            & ons_deaths.date.is_not_null()
-            & (patients.date_of_death <= ons_deaths.date)
-        ).then(patients.date_of_death),
-
-        when(
-            patients.date_of_death.is_not_null()
-            & ons_deaths.date.is_not_null()
-            & (ons_deaths.date < patients.date_of_death)
-        ).then(ons_deaths.date),
-
-        when(
-            patients.date_of_death.is_not_null()
-        ).then(patients.date_of_death),
-
-        when(
-            ons_deaths.date.is_not_null()
-        ).then(ons_deaths.date)
-    )
+    date_of_death = build_date_of_death()
 
     is_alive = (
         date_of_death.is_null()

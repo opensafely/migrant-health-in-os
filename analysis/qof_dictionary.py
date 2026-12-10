@@ -1,4 +1,25 @@
-# A script with a dictionary of the required information to create the QOF condition registers 
+# #############################################################################
+# Configuration of QOF disease registers in OpenSAFELY-TPP
+# - Author: Yamina Boukari
+# - Bennett Institute for Applied Data Science, University of Oxford, 2026
+# #############################################################################
+
+# This script defines a dictionary containing the disease-specific
+# configuration required to construct the Quality and Outcomes Framework
+# (QOF) disease registers.
+
+# Specifically, the dictionary specifies, where applicable:
+#   1) diagnosis, resolution and exclusion codelists
+#   2) minimum and maximum age eligibility criteria
+#   3) diagnosis start dates and temporal restrictions
+#   4) treatment codelists and required treatment lookback periods
+#   5) additional clinical codelists required for disease-specific criteria
+#   6) the numerator function required for each disease register
+#   7) standardised disease names for analytical outputs
+
+# The dictionary is used in def_disease_numerators.py and measures.py
+# to construct disease-specific numerators and apply age restrictions
+# to the common study population.
 
 DISEASES = {
     "chd": {

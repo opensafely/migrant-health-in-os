@@ -1,31 +1,22 @@
-# A script to define the subgroups used in the annual estimates
+# #############################################################################
+# Definition of subgroups for annual estimates in OpenSAFELY-TPP
+# - Author: Yamina Boukari
+# - Bennett Institute for Applied Data Science, University of Oxford, 2026
+# #############################################################################
+
+# This script defines reusable subgroup variables for the annual estimates:
+#   1) defining the age reference date as the end of each annual interval,
+#      or the date of death if death occurred on or before the interval end
+#   2) calculating age at the reference date
+#   3) categorising individuals into predefined age bands
 
 from ehrql import INTERVAL, case, when
-from ehrql.tables.tpp import patients, ons_deaths
+from ehrql.tables.tpp import patients
+from analysis.def_utilities import build_date_of_death
 
 # age
 
-date_of_death = case(
-    when(
-        patients.date_of_death.is_not_null()
-        & ons_deaths.date.is_not_null()
-        & (patients.date_of_death <= ons_deaths.date)
-    ).then(patients.date_of_death),
-
-    when(
-        patients.date_of_death.is_not_null()
-        & ons_deaths.date.is_not_null()
-        & (ons_deaths.date < patients.date_of_death)
-    ).then(ons_deaths.date),
-
-    when(patients.date_of_death.is_not_null()).then(
-        patients.date_of_death
-    ),
-
-    when(ons_deaths.date.is_not_null()).then(
-        ons_deaths.date
-    )
-)
+date_of_death = build_date_of_death()
 
 age_reference_date = case(when(date_of_death.is_on_or_before(INTERVAL.end_date)
     ).then(date_of_death),

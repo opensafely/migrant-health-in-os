@@ -1,6 +1,33 @@
+# #############################################################################
+# Generation of annual QOF disease estimates by migration status in OpenSAFELY-TPP
+# - Author: Yamina Boukari
+# - Bennett Institute for Applied Data Science, University of Oxford, 2026
+# #############################################################################
+
+# This script generates annual disease estimates using the Quality and
+# Outcomes Framework (QOF) disease register definitions over annual
+# intervals.
+
+# Specifically, this script:
+#   1) retrieves the disease-specific configuration from qof_dictionary.py
+#   2) defines the common study population and registration duration
+#      within each annual interval
+#   3) generates migration-related indicators and classifies individuals
+#      into three migration status categories (Migrant, Non-migrant
+#      and Unknown) using evidence up to the end of each annual interval
+#   4) constructs the disease-specific numerator
+#   5) applies disease-specific age restrictions to the denominators
+#   6) generates annual disease estimates:
+#         - by migration status and age band
+#         - overall, irrespective of migration status
+#         - by individual migration-related indicator
+#         - by migration status using registration duration as the
+#           denominator
+
+# The disease of interest is specified using a command-line argument,
+# allowing the same measures script to be used across QOF disease registers.
 
 import argparse
-
 from ehrql import create_measures, INTERVAL, years
 
 from analysis.qof_dictionary import DISEASES
@@ -35,7 +62,8 @@ numerator = build_numerator(config)
 eligible_group, registration_duration = apply_age_restriction(
     eligible_group,
     registration_duration,
-    config["min_age"],
+    min_age=config.get("min_age"),
+    max_age=config.get("max_age"),
 )
 
 

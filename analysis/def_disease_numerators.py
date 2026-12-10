@@ -1,12 +1,42 @@
 
-# A script to define the numerators for the QOF disease registers
+# #############################################################################
+# Definition of QOF disease register numerators in OpenSAFELY-TPP
+# - Author: Yamina Boukari
+# - Bennett Institute for Applied Data Science, University of Oxford, 2026
+# #############################################################################
+
+# This script defines reusable functions for identifying individuals who
+# meet the criteria for inclusion in the Quality and Outcomes Framework
+# (QOF) disease registers (v51) accessed December 2026: https://digital.nhs.uk/data-and-information/data-collections-and-data-sets/data-collections/primary-care-business-rules/business-rules/quality-and-outcomes-framework-qof-business-rules-v51-2026/
+
+# Specifically, this script:
+#   1) retrieves disease-specific codelists
+#   2) defines a generic disease register numerator based on diagnosis
+#      codes, resolution codes, diagnosis dates and age restrictions
+#   3) defines disease-specific numerators for registers requiring more
+#      complex eligibility criteria, including:
+#         - Non-diabetic hyperglycaemia (NDH)
+#         - Chronic kidney disease (CKD)
+#         - Osteoporosis
+#         - Chronic obstructive pulmonary disease (COPD)
+#         - Obesity
+#         - Conditions requiring evidence of both diagnosis and treatment
+#   4) selects the appropriate numerator function based on the
+#      disease-specific configuration
+
+# Disease register membership is evaluated separately for each annual
+# interval using clinical events and medication records dated on or
+# before the interval end date, with additional disease-specific
+# temporal restrictions applied where required.
+
+# The functions are called within measures.py to generate annual
+# disease estimates overall and by migration status and other subgroups.
 
 from ehrql import INTERVAL, case, when, minimum_of, days, months, years
 from ehrql.tables.tpp import clinical_events, patients, medications
 from ehrql.tables.core import practice_registrations
 
 from analysis import codelists
-
 
 def resolve_codelists(name):
     if name is None:

@@ -1,6 +1,20 @@
+# #############################################################################
+# Migration indicators and migration status classification in OpenSAFELY-TPP
+# - Author: Yamina Boukari
+# - Bennett Institute for Applied Data Science, University of Oxford, 2026
+# #############################################################################
+
+# This script defines reusable variables and functions for:
+#   1) identifying migration-related SNOMED CT codes recorded between
+#      birth and a specified date, excluding events dated after death
+#   2) generating patient-level Boolean indicators for each migration-related
+#      codelist
+#   3) classifying individuals into three migration status categories
+#      (Migrant, Non-migrant and Unknown) based on recorded evidence
 
 from ehrql import case, when
 from ehrql.tables.tpp import clinical_events, patients
+from analysis.def_utilities import build_date_of_death
 import codelists
 
 migrant_flags = {
@@ -16,7 +30,9 @@ migrant_flags = {
 }
 
 
-def build_migrant_indicators(date, date_of_death):
+def build_migrant_indicators(date):
+
+    date_of_death = build_date_of_death()
 
     return {
         name: (
